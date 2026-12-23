@@ -1,16 +1,14 @@
 import "./App.css";
 import Header from "./components/oganisms/header";
 import Footer from "./components/oganisms/footer";
-import About from "./components/oganisms/about";
+import Experience from "./components/oganisms/experience";
 import Home from "./components/oganisms/home";
 import Projects from "./components/oganisms/projects";
 import { Toast } from "primereact/toast";
 import { SpeedDial } from "primereact/speeddial";
 import { useRef } from "react";
 import { FaHome } from "react-icons/fa";
-import { CgProfile } from "react-icons/cg";
-import { GrProjects } from "react-icons/gr";
-import { FiPhoneCall } from "react-icons/fi";
+import { FiBriefcase, FiFolder, FiPhoneCall, FiSend } from "react-icons/fi";
 import Contact from "./components/oganisms/contact";
 
 function App() {
@@ -26,17 +24,17 @@ function App() {
       }
     },
     {
-      label: "About",
-      icon: <CgProfile />,
+      label: "Experience",
+      icon: <FiBriefcase />,
       command: () => {
-        document.getElementById("about")?.scrollIntoView({
+        document.getElementById("experience")?.scrollIntoView({
         behavior: "smooth",
       });
       },
     },
     {
-      label: "Portfolio",
-      icon: <GrProjects />,
+      label: "Projects",
+      icon: <FiFolder />,
       command: () => {
         document.getElementById("projects")?.scrollIntoView({
         behavior: "smooth",
@@ -52,28 +50,37 @@ function App() {
       });
       },
     },
+    {
+      label: "Work Together",
+      icon: <FiSend />,
+      command: () => {
+        document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+      },
+    },
   ];
   return (
-    <main className="flex flex-col items-center min-h-screen w-full overflow-x-hidden">
-      <Header />
-      <Home />
-      <About />
-      <Projects />
-      <Contact />
+    <>
+      <main className="flex flex-col items-center min-h-screen w-full overflow-x-hidden">
+        <Header />
+        <Home />
+        <Experience />
+        <Projects />
+        <Contact />
+        <div className="fixed bottom-0 right-0 z-50 w-full h-16 flex items-center justify-center">
+          <Toast ref={toast} />
+          <SpeedDial
+            model={items}
+            direction="up"
+            transitionDelay={80}
+            showIcon="pi pi-bars"
+            hideIcon="pi pi-times"
+            className="speeddial-style right-6 sm:right-8 lg:right-16 bottom-6 sm:bottom-8 lg:bottom-10 gap-2 sm:gap-3"
+            buttonClassName="p-button-outlined h-14 w-14 sm:h-14 sm:w-14 lg:h-16 lg:w-16 rounded-full text-sm sm:text-base"
+          />
+        </div>
+      </main>
       <Footer />
-      <div className="fixed bottom-0 right-0 z-50 w-full h-16 flex items-center justify-center">
-        <Toast ref={toast} />
-        <SpeedDial
-          model={items}
-          direction="up"
-          transitionDelay={80}
-          showIcon="pi pi-bars"
-          hideIcon="pi pi-times"
-          className="speeddial-style right-6 sm:right-8 lg:right-16 bottom-6 sm:bottom-8 lg:bottom-10 gap-2 sm:gap-3"
-          buttonClassName="p-button-outlined h-14 w-14 sm:h-14 sm:w-14 lg:h-16 lg:w-16 rounded-full text-sm sm:text-base"
-        />
-      </div>
-    </main>
+    </>
   );
 }
 
