@@ -6,5 +6,6 @@ export enum URL_ENUM {
     PEENTAR = 'https://www.teknologipeentar.com',
     WHATSAPP = 'https://wa.me/6287898401241',
     EMAIL = 'mailto:tiarroelprida11@gmail.com',
-    RESUME_PDF = '/my-cv.pdf',
 }
+
+export const RESUME_PDF_URL = `${import.meta.env.BASE_URL}my-cv.pdf`;

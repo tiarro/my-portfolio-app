@@ -4,7 +4,7 @@ import { useTheme } from "../../../ThemeContext";
 import { FaGithub, FaReact, FaSass, FaEye } from "react-icons/fa";
 import { RiNextjsFill } from "react-icons/ri";
 import { SiJavascript, SiNuxtdotjs, SiTailwindcss, SiTypescript, SiVuedotjs } from "react-icons/si";
-import { URL_ENUM } from "../../../enums/UrlEnum";
+import { RESUME_PDF_URL, URL_ENUM } from "../../../enums/UrlEnum";
 import { Button } from "primereact/button";
 import "./tech-stack.css";
 
@@ -108,7 +108,7 @@ export default function Home() {
                 ? "from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
                 : "from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800"
               }`}
-              onClick={() => window.open(URL_ENUM.RESUME_PDF, "_blank")}
+              onClick={() => window.open(RESUME_PDF_URL, "_blank")}
             >
               <FaEye aria-hidden="true" className="text-base" />
               View CV

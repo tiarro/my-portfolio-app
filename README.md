@@ -28,6 +28,6 @@ npm run build
 npm run preview
 ```
 
-Publish the generated `dist/` directory to a static host. For a GitHub Pages project site, set Vite's `base` to the repository path and use that base in the résumé URL. [Vite config](vite.config.ts) · [Résumé URL](src/enums/UrlEnum.ts)
+The [GitHub Pages workflow](.github/workflows/static.yml) uses the Pages base path when building with Vite and publishes `dist/` on pushes to `main`. The résumé link uses the same base path. [Résumé URL](src/enums/UrlEnum.ts)
 
-A GitHub Pages workflow for this app needs to run the Vite build and upload `dist/`. The workflows on `main` publish the repository root or a Jekyll build. [Static workflow](https://github.com/tiarro/my-portfolio-app/blob/main/.github/workflows/static.yml) · [Jekyll workflow](https://github.com/tiarro/my-portfolio-app/blob/main/.github/workflows/jekyll-gh-pages.yml)
+Vercel deploys from its GitHub integration using the default Vite build.
