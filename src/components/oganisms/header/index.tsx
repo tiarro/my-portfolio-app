@@ -15,14 +15,14 @@ const Header = () => {
   return (
     <header
       id="header"
-      className={`fixed top-0 left-0 right-0 z-50 w-full flex flex-row items-center justify-between border-b px-4 py-4 backdrop-blur-lg md:px-8 ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full flex flex-row items-center justify-between border-b px-4 py-4 backdrop-blur-lg max-md:h-[var(--mobile-navbar-height)] max-md:!py-1.5 md:px-8 ${
         isDarkTheme
           ? "border-slate-700/70 bg-[#0d1829]/90 text-slate-100"
           : "border-blue-100 bg-[#f6f9ff]/90 text-slate-900"
       }`}
     >
       <div className="flex items-center">
-        <p className="text-lg font-bold tracking-wider md:text-xl">
+        <p className="text-base font-bold tracking-wider md:text-xl">
           Tiarro.dev
         </p>
       </div>
@@ -38,22 +38,22 @@ const Header = () => {
       </div>
 
       {/* Mobile Navigation */}
-      <div className="md:hidden flex items-center gap-2">
+      <div className="md:hidden flex items-center !gap-1">
         <ButtonProps
           text
           icon={isDarkTheme ? "pi pi-sun" : "pi pi-moon"}
           onClick={toggleTheme}
-          className={`rounded-full !bg-transparent text-sm transition-colors ${controlColors}`}
+          className={`!grid size-11 place-items-center rounded-full !bg-transparent !p-0 text-sm transition-colors ${controlColors}`}
         />
         <button
           type="button"
           aria-label="Navigation menu"
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={`rounded-lg p-2 transition-colors ${controlColors}`}
+          className={`!grid size-11 place-items-center rounded-lg !p-0 transition-colors ${controlColors}`}
         >
           <i
-            className={`pi ${isMenuOpen ? "pi-times" : "pi-bars"} text-xl`}
+            className={`pi ${isMenuOpen ? "pi-times" : "pi-bars"} text-lg`}
           ></i>
         </button>
       </div>
@@ -62,7 +62,7 @@ const Header = () => {
       {isMenuOpen && (
         <div
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={`absolute h-screen top-full left-0 right-0 backdrop-blur-lg border-t md:hidden z-50 transition-colors duration-300 ${
+          className={`absolute top-full left-0 right-0 max-h-[calc(100dvh-var(--mobile-navbar-height))] overflow-y-auto border-b backdrop-blur-lg md:hidden ${
             isDarkTheme
               ? "border-slate-700/70 bg-[#0d1829]/95"
               : "border-blue-100 bg-[#f6f9ff]/95"
