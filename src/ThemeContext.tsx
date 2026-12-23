@@ -1,32 +1,26 @@
-import React, {createContext, ReactNode, useContext, useState} from 'react';
+import { createContext, type ReactNode, useContext, useLayoutEffect, useState } from 'react';
 
 type ThemeContexType = {
     theme: string;
     toggleTheme: () => void;
 }
 
+const defaultTheme = 'dark';
+
 const ThemeContext = createContext<ThemeContexType>({
-    theme: 'light',
+    theme: defaultTheme,
     toggleTheme: () => {},
 });
 
 export const ThemeProvider = ({children} : {children: ReactNode}) => {
-    const [theme, setTheme] = useState<string>('light');
+    const [theme, setTheme] = useState<string>(defaultTheme);
 
     const toggleTheme = () => {
         setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
     }
 
-    // Apply theme styles to body
-    React.useEffect(() => {
-        if (theme === 'light') {
-            document.body.style.backgroundColor = '#ffffff';
-            document.body.style.color = '#000000';
-        } else {
-            document.body.style.backgroundColor = '#000000';
-            document.body.style.color = '#ffffff';
-        }
-        document.body.style.transition = 'all 0.3s ease';
+    useLayoutEffect(() => {
+        document.documentElement.dataset.theme = theme;
     }, [theme]);
 
     return (

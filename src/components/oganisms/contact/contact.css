@@ -1,0 +1,178 @@
+.portfolio-contact {
+  --contact-text: #122640;
+  --contact-muted: #415876;
+  --contact-line: #c9d9ee;
+  --contact-panel: #f4f8ff;
+  --contact-blue-glow: #dbeaff;
+  --contact-green-glow: #e4f6ee;
+  --contact-card: #fff;
+  --contact-blue: #1f5e9c;
+  --contact-blue-tint: #e5efff;
+  --contact-green: #126849;
+  --contact-green-tint: #e1f5eb;
+
+  width: 100%;
+  scroll-margin-top: 5.75rem;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  color: var(--contact-text);
+}
+
+.portfolio-contact[data-theme="dark"] {
+  --contact-text: #f0f5ff;
+  --contact-muted: #b8c8db;
+  --contact-line: #354964;
+  --contact-panel: #101a2a;
+  --contact-blue-glow: #1a3557;
+  --contact-green-glow: #12332e;
+  --contact-card: #172439;
+  --contact-blue: #a0ccff;
+  --contact-blue-tint: #1e3858;
+  --contact-green: #91e9bd;
+  --contact-green-tint: #1c3d3b;
+}
+
+.portfolio-contact__panel {
+  display: grid;
+  width: 100%;
+  max-width: 72rem;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4.5vw, 3.5rem);
+  border: 1px solid var(--contact-line);
+  border-radius: clamp(1rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 3% 4%, var(--contact-blue-glow), transparent 62%),
+    radial-gradient(ellipse at 100% 100%, var(--contact-green-glow), transparent 53%),
+    var(--contact-panel);
+}
+
+.portfolio-contact__intro h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: clamp(1.875rem, 5.2vw, 4rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.portfolio-contact__heading-icon {
+  display: grid;
+  width: clamp(2rem, 3.6vw, 2.75rem);
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  background: var(--contact-blue-tint);
+  color: var(--contact-blue);
+  font-size: clamp(1rem, 1.8vw, 1.375rem);
+}
+
+.portfolio-contact__intro p {
+  max-width: 36ch;
+  margin: 0.875rem 0 0;
+  color: var(--contact-muted);
+  font-size: clamp(0.9375rem, 1.7vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.portfolio-contact__links {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.portfolio-contact__link {
+  --channel-accent: var(--contact-blue);
+  --channel-tint: var(--contact-blue-tint);
+
+  display: grid;
+  min-width: 0;
+  min-height: 5rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon label arrow"
+    "icon address address";
+  align-content: center;
+  column-gap: clamp(0.625rem, 1.5vw, 1rem);
+  row-gap: 0.125rem;
+  padding: clamp(0.625rem, 2vw, 1.125rem);
+  border: 1px solid var(--contact-line);
+  border-radius: 0.875rem;
+  background: var(--contact-card);
+  color: var(--contact-text);
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.portfolio-contact__link[data-channel="whatsapp"] {
+  --channel-accent: var(--contact-green);
+  --channel-tint: var(--contact-green-tint);
+}
+
+.portfolio-contact__link:hover {
+  border-color: var(--channel-accent);
+  background: color-mix(in srgb, var(--channel-tint) 40%, var(--contact-card));
+}
+
+.portfolio-contact__link:focus-visible {
+  outline: 2px solid var(--channel-accent);
+  outline-offset: 2px;
+}
+
+.portfolio-contact__icon {
+  display: grid;
+  width: clamp(2.25rem, 4.5vw, 3rem);
+  grid-area: icon;
+  place-items: center;
+  align-self: center;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  background: var(--channel-tint);
+  color: var(--channel-accent);
+  font-size: clamp(1.0625rem, 2.3vw, 1.375rem);
+}
+
+.portfolio-contact__label {
+  grid-area: label;
+  align-self: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.portfolio-contact__address {
+  grid-area: address;
+  color: var(--contact-muted);
+  font-size: clamp(0.8125rem, 1.6vw, 0.9375rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-contact__arrow {
+  grid-area: arrow;
+  align-self: center;
+  color: var(--channel-accent);
+}
+
+@media (min-width: 52rem) {
+  .portfolio-contact__panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .portfolio-contact__link {
+    grid-template-areas:
+      "icon label arrow"
+      "icon address arrow";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-contact__link {
+    transition: none;
+  }
+}

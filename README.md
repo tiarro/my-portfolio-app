@@ -1,50 +1,33 @@
-# React + TypeScript + Vite
+# Tiarro Elprida Tamba | Frontend Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, single-page portfolio featuring my frontend experience, selected projects, résumé, and contact links. The site includes light and dark themes.
 
-Currently, two official plugins are available:
+Built with React, TypeScript, Vite, Tailwind CSS, and PrimeReact.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run locally
 
-## Expanding the ESLint configuration
+Node.js 22 or later is recommended. Install dependencies with npm.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm ci
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Open the URL printed by Vite, usually `http://localhost:5173/`.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Update the content
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+- Edit the profile in [Home](src/components/oganisms/home/index.tsx) and the career timeline in [Experience](src/components/oganisms/experience/index.tsx).
+- Edit the project cards in [Projects](src/components/oganisms/projects/index.tsx) and external links in [UrlEnum.ts](src/enums/UrlEnum.ts).
+- Replace the résumé PDF at [public/my-cv.pdf](public/my-cv.pdf).
+
+## Build and deploy
+
+```sh
+npm run build
+npm run preview
 ```
+
+Publish the generated `dist/` directory to a static host. For a GitHub Pages project site, set Vite's `base` to the repository path and use that base in the résumé URL. [Vite config](vite.config.ts) · [Résumé URL](src/enums/UrlEnum.ts)
+
+A GitHub Pages workflow for this app needs to run the Vite build and upload `dist/`. The workflows on `main` publish the repository root or a Jekyll build. [Static workflow](https://github.com/tiarro/my-portfolio-app/blob/main/.github/workflows/static.yml) · [Jekyll workflow](https://github.com/tiarro/my-portfolio-app/blob/main/.github/workflows/jekyll-gh-pages.yml)

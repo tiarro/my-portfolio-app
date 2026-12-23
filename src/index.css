@@ -3,16 +3,58 @@
 @tailwind utilities;
 
 :root {
+  --page-surface: #0a1220;
+  --page-ink: #f0f5ff;
+  --page-blue: rgb(39 85 176 / 26%);
+  --page-violet: rgb(115 63 169 / 20%);
+  --page-teal: rgb(23 116 132 / 15%);
+  --page-dot: rgb(171 202 250 / 19%);
+  --page-grid-size: clamp(22px, 2.1vw, 30px);
+
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: var(--page-ink);
+  background-color: var(--page-surface);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --page-surface: #f8faff;
+  --page-ink: #172741;
+  --page-blue: rgb(169 203 255 / 51%);
+  --page-violet: rgb(219 192 255 / 39%);
+  --page-teal: rgb(170 231 221 / 28%);
+  --page-dot: rgb(65 102 156 / 20%);
+
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  isolation: isolate;
+  color: inherit;
+  background-color: var(--page-surface);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle, var(--page-dot) 0.7px, transparent 0.9px) center / var(--page-grid-size) var(--page-grid-size),
+    radial-gradient(ellipse at 12% 12%, var(--page-blue), transparent 54%),
+    radial-gradient(ellipse at 94% 15%, var(--page-violet), transparent 46%),
+    radial-gradient(ellipse at 80% 100%, var(--page-teal), transparent 50%);
+  content: "";
+  pointer-events: none;
 }
