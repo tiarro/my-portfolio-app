@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <section
       id="home"
-      className={`flex min-h-screen w-full flex-col items-center justify-center gap-[clamp(1.5rem,4vw,3.25rem)] border-b !px-5 !pb-10 !pt-[6.5rem] sm:!px-8 sm:!pt-28 lg:!px-12 lg:!pb-14
+      className={`flex min-h-screen w-full flex-col items-center justify-center gap-[clamp(1.5rem,4vw,3.25rem)] border-b !px-5 !pb-10 !pt-[calc(6.125rem+1px)] sm:!px-8 md:!pt-28 lg:!px-12 lg:!pb-14
         ${isDarkTheme ? "border-white/50" : "border-black/50"}`}
     >
       <div className="mx-auto !grid w-full max-w-6xl items-center gap-[clamp(1.75rem,4vw,3.5rem)] py-2 lg:grid-cols-[minmax(15rem,2fr)_minmax(0,3fr)] lg:py-4">

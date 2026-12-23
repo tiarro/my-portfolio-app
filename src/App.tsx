@@ -66,7 +66,7 @@ function App() {
         <Experience />
         <Projects />
         <Contact />
-        <div className="fixed bottom-0 right-0 z-50 w-full h-16 flex items-center justify-center">
+        <div className="fixed bottom-0 right-0 z-40 w-full h-16 flex items-center justify-center md:z-50">
           <Toast ref={toast} />
           <SpeedDial
             model={items}
